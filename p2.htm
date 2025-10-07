@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Array Methods Playground</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 800px;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 1rem;
+      color: #333;
+    }
+
+    input {
+      padding: 10px;
+      width: 200px;
+      margin: 10px 0;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      margin-top: 1rem;
+    }
+
+    button {
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #0077ff;
+      color: white;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #005ecc;
+    }
+
+    #resetBtn {
+      grid-column: 1 / -1;
+      background: #ff4757;
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    #resetBtn:hover {
+      background: #e84118;
+    }
+
+    #result {
+      margin-top: 1.5rem;
+      padding: 15px;
+      background: #f9fafc;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      color: #444;
+      min-height: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>🚀 Array Methods Playground</h2>
+    <p>Play with JavaScript Array Methods</p>
+
+    <input type="number" placeholder="Enter a number" id="input">
+    
+    <div class="buttons">
+      <button id="push">Push</button>
+      <button id="pop">Pop</button>
+      <button id="unshift">Enqueue</button>
+      <button id="shift">Dequeue</button>
+      <button id="search">Search</button>
+      <button id="asc">Ascending</button>
+      <button id="des">Descending</button>
+      <button id="reverse">Reverse</button>
+      <button id="slice">Slice</button>
+      <button id="map">Map</button>
+      <button id="filter">Filter</button>
+      <button id="reduce">Reduce</button>
+      <button id="some">Some</button>
+      <button id="every">Every</button>
+      <button id="find">Find</button>
+      <button id="includes">Includes</button>
+      <button id="concat">Concat</button>
+      <button id="resetBtn">Reset Array</button>
+    </div>
+
+    <div id="result"></div>
+  </div>
+
+<script>
+  let ab = [20, 40, 60, 80];   // initial array
+  const input = document.getElementById("input");
+  const resultBox = document.getElementById("result");
+
+  function getValue() {
+    return input.value ? Number(input.value) : null;
+  }
+
+  // Push
+  document.getElementById("push").addEventListener("click", () => {
+    let val = getValue();
+    if(val !== null) ab.push(val);
+    resultBox.innerHTML = `Pushed value<br>[ ${ab.join(", ")} ]`;
+  });
+
+  // Pop
+  document.getElementById("pop").addEventListener("click", () => {
+    ab.pop();
+    resultBox.innerHTML = `Popped value<br>[ ${ab.join(", ")} ]`;
+  });
+
+  // Enqueue (Unshift)
+  document.getElementById("unshift").addEventListener("click", () => {
+    let val = getValue();
+    if(val !== null) ab.unshift(val);
+    resultBox.innerHTML = `Enqueued value<br>[ ${ab.join(", ")} ]`;
+  });
+
+  // Dequeue (Shift)
+  document.getElementById("shift").addEventListener("click", () => {
+    ab.shift();
+    resultBox.innerHTML = `Dequeued value<br>[ ${ab.join(", ")} ]`;
+  });
+
+  // Search
+  document.getElementById("search").addEventListener("click", () => {
+    let val = getValue();
+    let idx = ab.indexOf(val);
+    resultBox.innerHTML = (idx !== -1) 
+      ? `${val} found at index ${idx}<br>[ ${ab.join(", ")} ]`
+      : `${val} not found<br>[ ${ab.join(", ")} ]`;
+  });
+
+  // Ascending
+  document.getElementById("asc").addEventListener("click", () => {
+    ab.sort((a,b)=>a-b);
+    resultBox.innerHTML = `Sorted Ascending<br>[ ${ab.join(", ")} ]`;
+  });
+
+  // Descending
+  document.getElementById("des").addEventListener("click", () => {
+    ab.sort((a,b)=>b-a);
+    resultBox.innerHTML = `Sorted Descending<br>[ ${ab.join(", ")} ]`;
+  });
+
+  // Reverse
+  document.getElementById("reverse").addEventListener("click", () => {
+    ab.reverse();
+    resultBox.innerHTML = `Reversed<br>[ ${ab.join(", ")} ]`;
+  });
+
+  // Slice
+  document.getElementById("slice").addEventListener("click", () => {
+    let part = ab.slice(1,3);
+    resultBox.innerHTML = `Sliced (1,3): [ ${part.join(", ")} ]<br>Original: [ ${ab.join(", ")} ]`;
+  });
+
+  // Map
+  document.getElementById("map").addEventListener("click", () => {
+    let mapped = ab.map(x => x*2);
+    resultBox.innerHTML = `Mapped *2: [ ${mapped.join(", ")} ]<br>Original: [ ${ab.join(", ")} ]`;
+  });
+
+  // Filter
+  document.getElementById("filter").addEventListener("click", () => {
+    let filtered = ab.filter(x => x > 50);
+    resultBox.innerHTML = `Filtered >50: [ ${filtered.join(", ")} ]<br>Original: [ ${ab.join(", ")} ]`;
+  });
+
+  // Reduce
+  document.getElementById("reduce").addEventListener("click", () => {
+    let total = ab.reduce((a,v)=>a+v,0);
+    resultBox.innerHTML = `Reduced (Sum): ${total}<br>Original: [ ${ab.join(", ")} ]`;
+  });
+
+  // Some
+  document.getElementById("some").addEventListener("click", () => {
+    let res = ab.some(x=>x>50);
+    resultBox.innerHTML = `Some >50: ${res}<br>[ ${ab.join(", ")} ]`;
+  });
+
+  // Every
+  document.getElementById("every").addEventListener("click", () => {
+    let res = ab.every(x=>x>10);
+    resultBox.innerHTML = `Every >10: ${res}<br>[ ${ab.join(", ")} ]`;
+  });
+
+  // Find
+  document.getElementById("find").addEventListener("click", () => {
+    let res = ab.find(x=>x>30);
+    resultBox.innerHTML = `Find >30: ${res}<br>[ ${ab.join(", ")} ]`;
+  });
+
+  // Includes
+  document.getElementById("includes").addEventListener("click", () => {
+    let val = getValue();
+    let res = ab.includes(val);
+    resultBox.innerHTML = `Includes ${val}: ${res}<br>[ ${ab.join(", ")} ]`;
+  });
+
+  // Concat
+  document.getElementById("concat").addEventListener("click", () => {
+    let newArr = ab.concat([100,200]);
+    resultBox.innerHTML = `Concatenated with [100,200]: [ ${newArr.join(", ")} ]<br>Original: [ ${ab.join(", ")} ]`;
+  });
+
+  // Reset
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    ab = [20,40,60,80];
+    resultBox.innerHTML = `Array Reset<br>[ ${ab.join(", ")} ]`;
+  });
+
+  // Initial display
+  resultBox.innerHTML = `Initial Array<br>[ ${ab.join(", ")} ]`;
+</script>
+</body>
+</html>
